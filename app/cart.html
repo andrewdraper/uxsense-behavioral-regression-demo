@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme Cart — demo app</title>
+  <link rel="stylesheet" href="cart.css" />
+</head>
+<body>
+  <main class="cart">
+    <h1>Your cart</h1>
+    <ul id="cart-items"></ul>
+    <div id="undo-toast" class="undo-toast" hidden>
+      <span id="undo-message"></span>
+      <button id="undo-button">Undo</button>
+    </div>
+    <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+    <button id="checkout-button">Checkout</button>
+  </main>
+  <script src="cart.js"></script>
+</body>
+</html>

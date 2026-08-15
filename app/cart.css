@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; color: #1a1a1a; }
+.cart h1 { font-size: 1.25rem; }
+#cart-items { list-style: none; padding: 0; }
+#cart-items li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+#cart-items button.remove { background: none; border: none; color: #b00020; cursor: pointer; }
+.undo-toast { display: flex; justify-content: space-between; align-items: center; background: #222; color: #fff; padding: 10px 14px; border-radius: 6px; margin: 10px 0; }
+.undo-toast button { background: #fff; color: #222; border: none; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.cart-total { font-weight: 600; margin: 16px 0 8px; }
+#checkout-button { width: 100%; padding: 10px; background: #1a7f37; color: #fff; border: none; border-radius: 6px; cursor: pointer; }

@@ -1,0 +1,38 @@
+{
+  "app": "acme-cart-demo",
+  "_note": "This entire file is a made-up dataset written for this demo repo. Every figure below is invented to make the undo-affordance invariant concrete; none of it is a UXSense customer statistic, benchmark, or product claim.",
+  "recordedFrom": "fictional synthetic-replay sessions, invented for this demo",
+  "hotPaths": [
+    {
+      "id": "cart-item-remove",
+      "description": "User clicks Remove on a cart line item",
+      "invariants": [
+        {
+          "id": "undo-affordance-present",
+          "description": "An undo control appears within 300ms of the remove click and stays actionable for >= 4000ms",
+          "observedIn": "consistently, in this demo's fictional dataset"
+        },
+        {
+          "id": "undo-used-rate",
+          "description": "Users click Undo within the window",
+          "observedIn": "a meaningful share of occurrences (illustrative demo figure, not a real measurement)",
+          "note": "Fictional figure invented for this demo, not a real measurement. In-story it's framed as a material recovery path, not an edge case."
+        }
+      ]
+    },
+    {
+      "id": "cart-checkout",
+      "description": "User clicks Checkout after at least one remove",
+      "invariants": [
+        {
+          "id": "no-checkout-during-undo-window",
+          "description": "Users do not click Checkout while the undo toast is visible — they wait for it to resolve or click Undo first",
+          "observedIn": "in almost all occurrences, in this demo's fictional dataset"
+        }
+      ]
+    }
+  ],
+  "behavioralLoad": {
+    "cart-item-remove": "high — gates a recovery path used by a material share of sessions, not a decorative animation"
+  }
+}

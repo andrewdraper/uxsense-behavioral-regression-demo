@@ -1,0 +1,11 @@
+name: UXSense behavioral drift check
+on: [push, pull_request]
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node uxsense/check_behavioral_drift.js app/cart.js
