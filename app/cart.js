@@ -1,16 +1,12 @@
-// Baseline cart behavior for the UXSense demo.
+// Cart behavior for the UXSense demo.
 //
-// Established pattern (see uxsense/baseline-session-patterns.json — a fictional
-// dataset invented for this demo, not real customer data): clicking "Remove" does
-// NOT delete instantly. It hides the item and opens a 5s undo window. Only after
-// the window elapses without an undo does the item actually leave the cart. In this
-// demo's story, users routinely misclick and rely on that undo path to recover.
-
-const UNDO_WINDOW_MS = 5000;
+// Simplified per PR feedback: remove the undo toast/timer plumbing around cart-item
+// removal. It wasn't covered by any test or the visual-regression baseline, and it
+// added state (pendingRemoval, a timer) for what is otherwise a one-line filter.
+// Removing an item now takes effect immediately.
 
 function createCart(items) {
   let cart = items.slice();
-  let pendingRemoval = null; // { item, timer }
 
   function render() {
     const list = document.getElementById('cart-items');
@@ -34,30 +30,6 @@ function createCart(items) {
     if (!item) return;
     cart = cart.filter((i) => i.id !== id);
     render();
-    showUndo(item);
-  }
-
-  function showUndo(item) {
-    const toast = document.getElementById('undo-toast');
-    const message = document.getElementById('undo-message');
-    message.textContent = `Removed ${item.name}`;
-    toast.hidden = false;
-
-    if (pendingRemoval) clearTimeout(pendingRemoval.timer);
-    const timer = setTimeout(() => {
-      toast.hidden = true;
-      pendingRemoval = null;
-    }, UNDO_WINDOW_MS);
-    pendingRemoval = { item, timer };
-
-    const undoButton = document.getElementById('undo-button');
-    undoButton.onclick = () => {
-      cart.push(item);
-      clearTimeout(timer);
-      toast.hidden = true;
-      pendingRemoval = null;
-      render();
-    };
   }
 
   render();
@@ -65,5 +37,5 @@ function createCart(items) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { createCart, UNDO_WINDOW_MS };
+  module.exports = { createCart };
 }

@@ -35,9 +35,10 @@ if (!callsShowUndo || !hasUndoTimer) {
     description: undoInvariant.description,
     evidence: removeHotPath.invariants[1],
     verdict:
-      'BROKEN — remove no longer offers an undo window. Recorded sessions show this path ' +
-      'recovers ~16% of removals; conventional tests/lint/visual-regression do not check ' +
-      'for it because the DOM still renders and the item still leaves the list.',
+      'BROKEN — remove no longer offers an undo window. This demo\'s fictional baseline ' +
+      'treats that as a meaningful recovery path, not an edge case; conventional tests/' +
+      'lint/visual-regression do not catch it because the DOM still renders and the item ' +
+      'still leaves the list.',
   });
 }
 
